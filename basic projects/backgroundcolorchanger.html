@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>color changer</title>
+    <style>
+        body{
+            background-color: black;
+            padding: 3%;
+        }
+        button{
+            width: 8%;
+            height: 7%;
+            font-size: 20px;
+            
+        }
+        button:hover{
+            background-color: rgb(225, 223, 223);
+        }
+    </style>
+</head>
+<body >
+    <button  id="Red" onclick="
+        Red">Red</button>
+    <button id="blue" onclick="blue">Blue</button>
+    <button id="green" onclick="green">Green</button>
+    <button id="yellow">Yellow</button>
+
+    <script>
+        let button = document.querySelector("#Red");
+    let BgColorRed=()=> {
+    document.body.style.backgroundColor ="red";
+   }
+         button.addEventListener("click",BgColorRed);
+
+            // logic doubt here?
+        //  let BgColorBlue =()=>{
+        //     document.body.style.backgroundColor ="blue";
+        //  }
+      
+        
+           document.querySelector("#blue").addEventListener("click", function(e){
+            document.body.style.backgroundColor="blue";console.log("blue color");
+           });
+
+           let Green = document.querySelector("#green");
+           let BgColorGreen=()=>{
+            document.body.style.backgroundColor ="green";
+           }
+           Green.addEventListener("click",BgColorGreen);
+    </script>
+</body>
+</html>

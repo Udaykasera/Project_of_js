@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> love calculator</title>
+    <style>
+        #form{
+            font-size: 30px;
+        }
+        button{
+            width: 100px;
+            height: 40px;
+            font-size: 15px;
+        }
+        input{
+            height: 25px;
+            font-size: 15px;
+        }
+        #container{
+            padding: 8px;
+            border: 2px solid white;
+            border-radius: 13px;
+        }
+    </style>
+</head>
+<body style=  "color: white; display: flex ;justify-content: center;align-items: center; background-color: black;">
+    <div id="container">
+    <h1 style=" font-size: 50px; color: white ; "> Love calculator</h1>
+ <br>
+    <form id="form">
+        <label for="boy" > Boy</label>
+        <input type="text" id="boy" name="boy">
+        <br><br>
+           <label for="girl" > Girl</label>
+        <input type="text" id="girl" name="girl">
+        <br><br>
+        <button id="button">  submmit</button>
+    </form>
+    <br><br>
+    <h2 id="uk" style="font-size: 35px;"> Result : </h2>
+</div>
+
+<script>
+    const form = document.querySelector('form');
+    form.addEventListener('submit',(e)=>{
+        e.preventDefault();
+        let boy = document.querySelector("#boy");
+        let girl = document.querySelector("#girl");
+        let l1 = boy.value.length;
+        let l2 = girl.value.length;
+        const result = Math.pow( l1+l2, 2);
+        document.querySelector('h2').textContent = ` result: ${result}%`;
+    })
+</script>
+</body>
+</html>
