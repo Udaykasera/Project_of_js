@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click to Open Div</title>
+  <style>
+    #formContainer {
+      display: none; /* initially hidden */
+      border: 1px solid #333;
+      padding: 20px;
+      width: 300px;
+      background-color: #f0f0f0;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Clickable element
+  <span id="profileBtn" style="cursor:pointer; color:blue;">
+    👤 Profile
+  </span>
+
+  <!-- Hidden div -->
+  <!-- <div id="formContainer">
+    <h2>Profile Form</h2>
+    <input type="text" placeholder="Name" />
+    <button type="submit">Submit</button>
+  </div>
+
+   <script>
+    const profileBtn = document.querySelector("#profileBtn");
+const formDiv = document.querySelector("#formContainer");
+
+profileBtn.addEventListener("click", function() {
+  // Toggle show/hide
+  if (formDiv.style.display === "none") {
+    formDiv.style.display = "block"; // show div
+  } else {
+    formDiv.style.display = "none";  // hide div
+  } -->
+
+ <!-- }); -->
+   <div class="dynamic_item_conatiner">
+          <div class="one_item">uday</div>
+        </div>
+
+<script>
+  const dynamic_item_conatiner = document.querySelector(".dynamic_item_conatiner");
+dynamic_item_conatiner.style.backgroundColor = "red";
+
+
+const item_1 = document.querySelector(".one_item");
+item_1.textContent = "kaserakasera";
+
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>clicker</title>
+    <style>
+        .circle{
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: absolute;
+            animation: grow 6s forwards;
+        }
+        @keyframes grow 
+        {
+            0%{
+                transform: scale(1);
+                opacity: 1;
+                font-size: 30px;
+            }
+            100%{
+                transform: scale(3);
+                opacity: 0;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body style="background-color: black; height: 100vh; position: relative;" >
+    <script>
+      const body =   document.querySelector('body');
+      body.addEventListener('click', (e)=>{
+        console.log(e.clientX,e.clientY);
+
+      
+   
+        const CircleElement= document.createElement('div');
+        CircleElement.classList.add('circle');
+        const color = ['red','blue', 'green', 'white', 'pink', 'yellow' ,'grey', 'brown'];
+        CircleElement.style.backgroundColor = color[Math.floor(Math.random()*8)];
+        CircleElement.textContent = "6️";
+        CircleElement.style.top = `${e.clientY}px`;
+        CircleElement.style.left= ` ${e.clientX}px`;       
+        body.append(CircleElement);  }); 
+        setTimeout(() => {
+            CircleElement.remove();
+        },5000);
+      
+        
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>append method</title>
+</head>
+<body>
+    <h1 id="mydiv"></h1>
+    <h2 id="mydiv2"></h2>
+    <h1 id="mydiv3"></h1>
+    <br>
+    <button id="press" onclick="Append()" style="width: 10%; height: 50px;"> click me</button>
+    <script>
+        function Append(){
+            const TextContainer = "jai jagannath";
+          const  DivNew = "hello jai shri ram"
+            const Select = document.querySelector("#mydiv2")
+           div =   document.querySelector('#mydiv');
+            div.append("hello jai mahakal")
+            Select.append(DivNew);
+            div.innerhtml= "jai mahakal"
+            SelectTwo = document.querySelector("#mydiv3");
+            SelectTwo.append(TextContainer);
+            console.log(TextContainer)
+            
+        }
+    </script>
+</body>
+</html>

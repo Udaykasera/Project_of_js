@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz app2</title>
+    <style> 
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+        body{
+            background-color: #273c75; display: flex;
+            margin-top:  7%; 
+            align-items: center;
+            justify-content: center;
+             font-family: "Mulish", sans-serif;
+        }
+        
+        #main_box{
+            background-color: white;
+             padding-left: 30px;
+                padding-right: 30px;
+               padding-bottom: 30px;
+            background-color: white;
+            width: 35%;
+            box-shadow: 0px 0px 10px black;
+            border-bottom: 2px solid black;
+            border-radius: 5px;
+        }
+        h1{
+            box-shadow: 2px  black;
+            padding-bottom: 20px;
+            border-bottom: 3px solid black ;
+        }
+        .btn{
+          border: 2px solid black;
+            cursor: pointer;
+            background-color: white;
+            border-radius: 5px;
+            width: 100%;
+            text-align: left;
+            margin: 10px 0;
+            padding: 10px;
+            font-weight: 700;
+              font-family: "Mulish", sans-serif;
+        }
+        #Next-btn{
+            cursor: pointer;
+            background-color: rgb(9, 9, 140);
+            border-radius: 2px;
+            width: 25%;
+            text-align: center;
+            margin: 20px auto 0;
+            padding: 10px;
+            color: white;
+            font-weight: 500;
+            display: block;
+              font-family: "Mulish", sans-serif;
+              border-radius: 5px;
+              box-shadow: 4px 2px 2px black;
+            
+        }
+        .btn:hover:not([disabled]){
+            color: white;
+            background-color: black;
+        }
+        .btn:disabled{
+          cursor: no-drop;
+          opacity: 1;
+          color: black;
+        }
+        .correct{
+          background-color: aquamarine;
+          color: black;
+        }
+       .incorrect{
+        background-color: rgb(255, 118, 97);
+        color: black;
+       }
+     
+    </style>
+</head>
+<body>
+     <main id="main_box"> 
+        <h1> Simple Quiz Cricket  🏏</h1>
+        <div id="box"> 
+            <h2 id="question">1. who known as the god of the cricket ?</h2>
+            <div id="answer-buttons">
+            <button class="btn"> Sachin</button>
+            <button class="btn"> Virat</button>
+            <button class="btn">divilliors</button>
+            <button class="btn"> Don bradman</button>
+            </div>
+        </div>
+        <button id="Next-btn">
+            Next
+        </button>
+     </main>
+     <script>
+        const questions =[
+            {
+                question: " who is the god of  cricket ?",
+                answer: [{text: "sachin", correct:true  },
+                  {text: "Virat", correct:false },
+               {text: "Devilliors", correct:false  }  ,
+               {text: "don Bradmon", correct:false  } ]
+              },
+               {
+                question: " who is the no1 player in the world?",
+                answer: [{text: "Joe root", correct:false  },
+                  {text: "Virat kohli", correct:true  },
+               {text: "Kane villiomson", correct:false }  ,
+             {text: "Stive Smith", correct:false } ]   },
+
+               {
+                question: "3. Gretest fielder in the world cricket  ?",
+                answer: [{text: "Stive Smith", correct:false },
+                  {text: "ravindra Jadeja", correct:false  },
+               {text: "Glenn Phillips", correct:true  } ,
+             {text: "Ben stocks", correct:false  } ]    },
+               {
+                question: "1. Biggest stadium in the world exept Naredra modi stadium ?",
+                  answer:[{text: "Mcg", correct:true  },
+                 {text: "wankhede", correct:false  },
+              {text: "Manchester", correct:false  } , 
+            {text: "Captown", correct:false }  ]},
+               {
+                question: "1. Who is known as the  man of the icc turnaments   ?",
+                answer:[ {text: "Jasprit Bhumrah", correct:false  },
+                  {text: "Mitchel Starch", correct:false },
+               {text: "Mohammed shami", correct:true  },
+             {text: "Trent Bolt", correct:false  }     ] },
+               {
+                question: "1.who is the no1 alrounder in the world cricket ?",
+                answer: [{text: "Hardik Pandiya", correct:false },
+                  {text: "Glenn philips", correct:false  },
+               {text: "Ben STokes", correct:true  },
+            {text: "Glenn Maxwell", correct:false  } ]     },
+              
+        ];
+        const questionElement =document.querySelector("#question");
+        const answerButton =document.querySelector("#answer-buttons");
+        const NextButton = document.querySelector("#Next-btn");
+        let CurrentQuestionIndex =0;
+        let score = 0;
+                function startQuiz(){
+                  CurrentQuestionIndex =0;
+                  score = 0;
+                  NextButton.innerHTML = "next";
+                  showQuestion();
+                   
+                }
+                function showQuestion(){
+                  resetState();
+                  let currentQuestion = questions[CurrentQuestionIndex];
+                  let questionNo = CurrentQuestionIndex+1;
+                  questionElement.innerHTML = questionNo +"."+ currentQuestion.question;
+
+                  currentQuestion.answer.forEach(answer => {
+                    const button = document.createElement("button");
+                    button.innerHTML =answer.text;
+                    button.classList.add("btn");
+                    answerButton.appendChild(button);
+                    if(answer.correct){
+                      button.dataset.correct = answer.correct;
+                    }
+                    button.addEventListener("click",selectAnswer);
+
+                  });
+                }
+                function resetState(){
+                  while(answerButton.firstChild){
+                    answerButton.removeChild(answerButton.firstChild); 
+                  }
+                }
+
+                function selectAnswer(e){
+                  const selectedBtn = e.target;
+                  const isCorrect = selectedBtn.dataset.correct === "true";
+                  if(isCorrect){
+                    selectedBtn.classList.add("correct");
+                    score++;
+                  }
+                  else{
+                    selectedBtn.classList.add("incorrect");
+                  }
+                Array.from(answerButton.children).forEach(button => {
+                  if(button.dataset.correct ==="true"){
+                    button.classList.add("correct")
+                  }
+                  button.disabled =true;
+                });
+                NextButton.style.display ="block";
+              }
+              function Emoji(){
+                let happy = "😄";
+                let sad = "😓";
+                if(score>3){
+                 return happy;
+                }
+                else {
+                  return sad;
+                }}
+              function showScore(){
+                resetState();
+                questionElement.innerHTML = `you scored ${score} out of${questions.length}!${Emoji()} ${score>3? "Good performance":"Bad performance"}`;
+            
+              
+                NextButton.innerHTML = "play again";
+              }
+
+              handleNextButton =()=>{
+                CurrentQuestionIndex++;
+                if(CurrentQuestionIndex <questions.length){
+                  showQuestion();
+                }else{
+                  showScore();
+                }
+              }
+              NextButton.addEventListener("click",()=>{
+                if(CurrentQuestionIndex<questions.length){
+                  handleNextButton();
+                }else{
+                  startQuiz();
+                }
+              })
+
+                startQuiz();
+     </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!-- in this happy holi practice mini project we practice about event listners and ASyncyonous js -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+       
+       #button{
+        margin-top: 2%;
+        margin-left: 45%;
+        height: 10%;
+        width: 20%;
+       }
+       h1{
+        margin-top: 3%;
+        margin-left: 15%;
+       }
+       h2{
+         
+        margin-top: 3%;
+        margin-left: 35%;
+       
+       }
+    </style>
+</head>
+
+<h1>
+   🎨🎨🎨🟣🟢🟡🔵🟠🔴 Happy holi🟣🟢🟡🔵🟠🔴🎨🎨🎨
+  
+</h1>
+<h2 class=" heading">
+    start should change the backgroundColor every second
+</h2>
+<body class="body" style="background-color: black; color: white;  ">
+    <div id="button">
+    <button class="start">start</button>
+    <button class="stop">stop</button>
+</div>
+
+    <script>
+     function ramdomColor(){
+        const hex = '0123456789ABCDEF';
+        let color = '#';
+        for(let i=0; i<6 ; i++){
+            color += hex[Math.floor(Math.random()*16)]
+        }
+        return color; 
+           
+     };
+    console.log(ramdomColor());
+
+    let intervalID; 
+
+     const startchangingColor = function(){
+       intervalID=  setInterval(() => {
+                    window.document.body.style.backgroundColor = ramdomColor();
+        },1000);
+
+     }
+    const start= document.querySelector(".start");
+    start.addEventListener('click',startchangingColor)
+
+     const stopchangingColor = function(){
+        clearInterval(intervalID);
+     }
+    const stop = document.querySelector(".stop").addEventListener("click",stopchangingColor)
+    
+    </script>
+</body>
+</html>
